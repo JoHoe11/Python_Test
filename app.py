@@ -6,6 +6,7 @@ from datetime import datetime
 app = Flask(__name__)
 
 app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///database.db'
+app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
 db = SQLAlchemy(app)
 
 #Row of Data
@@ -18,6 +19,9 @@ class MyTask(db.Model):
     def __repr__(self) -> str:
         return f"<Task {self.id}>"
 
+
+with app.app_context():
+        db.create_all()
 
 
 #Routes to Website
@@ -68,6 +72,4 @@ def edit(id:int):
 
 #Runner
 if __name__ == "__main__":
-    with app.app_context():
-        db.create_all()
     app.run(debug=True)
