@@ -6,6 +6,8 @@ Playing around in Python
 
 This repository is for experimenting with Python. The application is powered by Flask, a lightweight yet powerful Python web framework. A custom database backend in Python provides full control over data storage and management. By leveraging Flask’s template inheritance features, clean, maintainable, and DRY (Don’t Repeat Yourself) front-end code has been achieved, making it easy to expand and style the app.
 
+![Description](HERO.png)
+
 ## Features
 
 - Flask-based web application
